@@ -14,6 +14,71 @@ The project is divided into three primary areas:
 
 ---
 
+## Getting Started
+
+Follow these instructions to run the interactive Mont Blanc visualization locally.
+
+### Prerequisites
+
+Install the following before getting started:
+- [Git](https://git-scm.com/downloads)
+- [Node.js and npm](https://nodejs.org/)
+- A modern web browser with WebGL support, such as Chrome, Firefox, or Microsoft Edge
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/GabeC2227/Mont-Blanc-Prediction-Model-Senior-Design-Project.git
+cd Mont-Blanc-Prediction-Model-Senior-Design-Project
+```
+
+### 2. Install the Visualization Dependencies
+
+The Three.js dependency is managed in the `visualization` directory. Navigate into that directory and install the packages:
+
+```bash
+cd visualization
+npm install
+```
+
+### 3. Start the Local Web Server
+
+Return to the repository root before starting the server. This allows the application to access the visualization files and processed prediction datasets stored in the repository.
+
+```bash
+cd ..
+npx http-server
+```
+
+Keep the terminal open while using the application. `http-server` displays the local address and port when it starts. Open the address shown in your terminal in a web browser. With the default `http-server` configuration, the address is typically:
+
+```text
+http://localhost:8080
+```
+
+The repository's root page redirects to the visualization homepage. To open the 3D model directly, use:
+
+```text
+http://localhost:8080/visualization/model.html
+```
+
+If `http-server` displays a different port, use the address and port printed in your terminal instead.
+
+### 4. Stop the Server
+
+When you are finished, return to the terminal running the server and press `Ctrl+C`.
+
+### Troubleshooting
+
+- **The model or prediction data does not load:** Make sure you started `npx http-server` from the repository root, not from inside `visualization`.
+- **Three.js cannot be found:** Make sure you ran `npm install` from inside the `visualization` directory.
+- **The page does not open:** Confirm that the local server is still running and use the address and port printed in the terminal.
+- **The 3D scene does not render:** Use a modern browser with WebGL support and check that hardware acceleration is enabled.
+
+The repository includes the processed prediction datasets used by the visualization. You do not need to rerun the data-science notebooks to explore the existing 3D model.
+
+---
+
 ## Project Objectives
 
 - Develop an interactive 3D representation of the Mont Blanc study area.
